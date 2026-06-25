@@ -1,0 +1,77 @@
+@use 'variables' as *;
+
+.hero {
+  background-color: $kleur-primair;
+  color: $kleur-wit;
+  text-align: center;
+  padding: 64px 16px;
+}
+
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: 2.5rem;
+}
+
+.hero p {
+  margin: 0 0 24px;
+  font-size: 1.2rem;
+}
+
+.hero .knop {
+  background-color: $kleur-wit;
+  color: $kleur-primair;
+}
+
+.hero .knop:hover {
+  background-color: #f0f0f0;
+}
+
+.kaarten {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.kaart {
+  background-color: $kleur-wit;
+  border: 1px solid $kleur-rand;
+  border-radius: 8px;
+  padding: 32px 24px;
+  text-align: center;
+  color: $kleur-tekst;
+}
+
+.kaart:hover {
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.kaart .material-icons {
+  font-size: 48px;
+  color: $kleur-primair;
+}
+
+.kaart h2 {
+  margin: 12px 0 8px;
+}
+
+.kaart p {
+  margin: 0;
+  color: $kleur-grijs;
+}
+
+@include tot($bp-medium) {
+  .kaarten {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@include tot($bp-small) {
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+
+  .kaarten {
+    grid-template-columns: 1fr;
+  }
+}
