@@ -1,0 +1,16 @@
+$kleur-primair: #1565c0;
+$kleur-primair-donker: #0d47a1;
+$kleur-tekst: #1a1a1a;
+$kleur-grijs: #666;
+$kleur-rand: #e0e0e0;
+$kleur-achtergrond: #f4f6f8;
+$kleur-wit: #ffffff;
+
+$bp-small: 600px;
+$bp-medium: 960px;
+
+@mixin tot($breedte) {
+  @media (max-width: $breedte) {
+    @content;
+  }
+}
