@@ -1,0 +1,96 @@
+@use 'variables' as *;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.header {
+  background-color: $kleur-primair;
+  color: $kleur-wit;
+}
+
+.header-inhoud {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: $kleur-wit;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.logo:hover {
+  text-decoration: none;
+}
+
+.navigatie {
+  display: flex;
+  gap: 24px;
+}
+
+.navigatie a {
+  color: $kleur-wit;
+  font-weight: 500;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+}
+
+.navigatie a.actief {
+  border-bottom-color: $kleur-wit;
+  text-decoration: none;
+}
+
+.menu-knop {
+  display: none;
+  background: none;
+  border: none;
+  color: $kleur-wit;
+  cursor: pointer;
+}
+
+.footer {
+  background-color: $kleur-primair-donker;
+  color: $kleur-wit;
+  text-align: center;
+  padding: 16px;
+  margin-top: auto;
+  font-size: 0.9rem;
+}
+
+@include tot($bp-medium) {
+  .menu-knop {
+    display: block;
+  }
+
+  .navigatie {
+    display: none;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    background-color: $kleur-primair;
+    padding: 8px 16px;
+    z-index: 10;
+  }
+
+  .navigatie.open {
+    display: flex;
+  }
+
+  .navigatie a {
+    padding: 12px 0;
+  }
+}
