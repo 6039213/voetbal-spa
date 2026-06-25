@@ -1,0 +1,169 @@
+@use 'variables' as *;
+
+.terug {
+  display: inline-flex;
+  align-items: center;
+  background: none;
+  border: none;
+  color: $kleur-primair;
+  font-size: 1rem;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 16px;
+}
+
+.scorebord {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  margin-bottom: 24px;
+}
+
+.scorebord .team {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 160px;
+}
+
+.scorebord .team img {
+  width: 90px;
+  height: 60px;
+  object-fit: cover;
+  border: 1px solid $kleur-rand;
+}
+
+.vlag-leeg {
+  width: 90px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: $kleur-achtergrond;
+  border: 1px solid $kleur-rand;
+}
+
+.scorebord .naam {
+  font-size: 1.2rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+.uitslag {
+  text-align: center;
+}
+
+.cijfers {
+  font-size: 3rem;
+  font-weight: 700;
+}
+
+.ruststand {
+  color: $kleur-grijs;
+}
+
+.info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  background-color: $kleur-wit;
+  border: 1px solid $kleur-rand;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 24px;
+}
+
+.info > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.info .material-icons {
+  color: $kleur-primair;
+}
+
+.opstellingen {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.opstelling {
+  background-color: $kleur-wit;
+  border: 1px solid $kleur-rand;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.opstelling h2 {
+  margin-top: 0;
+  font-size: 1.1rem;
+}
+
+.opstelling h3 {
+  margin: 12px 0 4px;
+  font-size: 0.95rem;
+  color: $kleur-grijs;
+}
+
+.opstelling ol {
+  margin: 0;
+  padding-left: 24px;
+}
+
+.opstelling ul {
+  margin: 0;
+  padding-left: 24px;
+  color: $kleur-grijs;
+}
+
+.opstelling li {
+  padding: 2px 0;
+}
+
+.leeg {
+  list-style: none;
+  color: $kleur-grijs;
+  font-style: italic;
+}
+
+.nummer {
+  display: inline-block;
+  min-width: 24px;
+  font-weight: 700;
+}
+
+.positie {
+  color: $kleur-grijs;
+}
+
+.coach {
+  margin: 12px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid $kleur-rand;
+  font-style: italic;
+}
+
+@include tot($bp-medium) {
+  .scorebord {
+    gap: 16px;
+  }
+
+  .cijfers {
+    font-size: 2.2rem;
+  }
+}
+
+@include tot($bp-small) {
+  .scorebord {
+    flex-direction: column;
+  }
+
+  .opstellingen {
+    grid-template-columns: 1fr;
+  }
+}

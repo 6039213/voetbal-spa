@@ -1,0 +1,99 @@
+<section class="container">
+  <button class="terug" (click)="terug()">
+    <span class="material-icons">chevron_left</span> Terug
+  </button>
+
+  @if (laden()) {
+    <p class="melding">Bezig met laden...</p>
+  } @else if (fout() || !wedstrijd()) {
+    <p class="melding">Er ging iets mis bij het ophalen van de wedstrijd.</p>
+  } @else {
+    @if (wedstrijd(); as w) {
+      <div class="scorebord">
+        <div class="team">
+          @if (vlag(w.home_team_name)) {
+            <img [src]="vlag(w.home_team_name)" [alt]="'Vlag van ' + w.home_team_name" />
+          } @else {
+            <div class="vlag-leeg"><span class="material-icons">flag</span></div>
+          }
+          <span class="naam">{{ w.home_team_name }}</span>
+        </div>
+
+        <div class="uitslag">
+          <div class="cijfers">{{ w.home_team_goals }} - {{ w.away_team_goals }}</div>
+          <div class="ruststand">Ruststand: {{ w.half_time_home_goals }} - {{ w.half_time_away_goals }}</div>
+        </div>
+
+        <div class="team">
+          @if (vlag(w.away_team_name)) {
+            <img [src]="vlag(w.away_team_name)" [alt]="'Vlag van ' + w.away_team_name" />
+          } @else {
+            <div class="vlag-leeg"><span class="material-icons">flag</span></div>
+          }
+          <span class="naam">{{ w.away_team_name }}</span>
+        </div>
+      </div>
+
+      <div class="info">
+        <div><span class="material-icons">stadium</span> Stadion: {{ w.stadium }}</div>
+        <div><span class="material-icons">place</span> Stad: {{ w.city }}</div>
+        <div><span class="material-icons">sports</span> Scheidsrechter: {{ w.referee }}</div>
+        <div><span class="material-icons">groups</span> Opkomst: {{ w.attendance }}</div>
+      </div>
+
+      <div class="opstellingen">
+        <div class="opstelling">
+          <h2>Opstelling {{ w.home_team_name }}</h2>
+          <ol>
+            @for (speler of thuisBasis(); track speler.id) {
+              <li>
+                <span class="nummer">{{ speler.shirtnumber }}</span>
+                {{ speler.playername }}
+                @if (speler.position) { <span class="positie">- {{ speler.position }}</span> }
+              </li>
+            } @empty {
+              <li class="leeg">Geen opstelling bekend.</li>
+            }
+          </ol>
+
+          @if (thuisWissels().length > 0) {
+            <h3>Wissels</h3>
+            <ul>
+              @for (speler of thuisWissels(); track speler.id) {
+                <li>{{ speler.playername }}</li>
+              }
+            </ul>
+          }
+
+          <p class="coach">Coach: {{ coachVan(w.home_team_initials) }}</p>
+        </div>
+
+        <div class="opstelling">
+          <h2>Opstelling {{ w.away_team_name }}</h2>
+          <ol>
+            @for (speler of uitBasis(); track speler.id) {
+              <li>
+                <span class="nummer">{{ speler.shirtnumber }}</span>
+                {{ speler.playername }}
+                @if (speler.position) { <span class="positie">- {{ speler.position }}</span> }
+              </li>
+            } @empty {
+              <li class="leeg">Geen opstelling bekend.</li>
+            }
+          </ol>
+
+          @if (uitWissels().length > 0) {
+            <h3>Wissels</h3>
+            <ul>
+              @for (speler of uitWissels(); track speler.id) {
+                <li>{{ speler.playername }}</li>
+              }
+            </ul>
+          }
+
+          <p class="coach">Coach: {{ coachVan(w.away_team_initials) }}</p>
+        </div>
+      </div>
+    }
+  }
+</section>
