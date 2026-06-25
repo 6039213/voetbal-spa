@@ -1,0 +1,52 @@
+<section class="container">
+  <a class="terug" routerLink="/wks">
+    <span class="material-icons">chevron_left</span> Terug
+  </a>
+
+  <h1>WK {{ jaar }}@if (worldcup()) { - {{ worldcup()!.country }} }</h1>
+
+  @if (worldcup(); as wk) {
+    <p class="samenvatting">
+      Winnaar: {{ wk.winner }} | Runner-up: {{ wk.runners_up }} | Deelnemers: {{ wk.qualifiedteams }}
+    </p>
+  }
+
+  <div class="filters">
+    <button [class.actief]="huidigeFase() === 'alle'" (click)="kiesFase('alle')">Alle</button>
+    <button [class.actief]="huidigeFase() === 'group'" (click)="kiesFase('group')">Groepsfase</button>
+    <button [class.actief]="huidigeFase() === 'finals'" (click)="kiesFase('finals')">Finals</button>
+  </div>
+
+  @if (laden()) {
+    <p class="melding">Bezig met laden...</p>
+  } @else if (fout()) {
+    <p class="melding">Er ging iets mis bij het ophalen van de wedstrijden.</p>
+  } @else {
+    <div class="wedstrijden">
+      @for (wedstrijd of wedstrijden(); track wedstrijd.id) {
+        <a class="rij" [routerLink]="['/wedstrijd', wedstrijd.matchid]">
+          <div class="team thuis">
+            @if (vlag(wedstrijd.home_team_name)) {
+              <img [src]="vlag(wedstrijd.home_team_name)" [alt]="'Vlag van ' + wedstrijd.home_team_name" />
+            }
+            <span>{{ wedstrijd.home_team_name }}</span>
+          </div>
+
+          <div class="score">{{ wedstrijd.home_team_goals }} - {{ wedstrijd.away_team_goals }}</div>
+
+          <div class="team uit">
+            <span>{{ wedstrijd.away_team_name }}</span>
+            @if (vlag(wedstrijd.away_team_name)) {
+              <img [src]="vlag(wedstrijd.away_team_name)" [alt]="'Vlag van ' + wedstrijd.away_team_name" />
+            }
+          </div>
+
+          <div class="stadion">{{ wedstrijd.stadium }}, {{ wedstrijd.city }}</div>
+          <span class="material-icons pijl">chevron_right</span>
+        </a>
+      } @empty {
+        <p class="melding">Geen wedstrijden gevonden.</p>
+      }
+    </div>
+  }
+</section>

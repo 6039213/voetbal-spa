@@ -1,0 +1,55 @@
+<section class="container">
+  <h1>Deelnemende landen</h1>
+
+  <div class="zoek">
+    <span class="material-icons">search</span>
+    <input
+      type="text"
+      placeholder="Zoek land"
+      [value]="zoekterm()"
+      (input)="updateZoekterm($any($event.target).value)"
+    />
+  </div>
+
+  @if (laden()) {
+    <p class="melding">Bezig met laden...</p>
+  } @else if (fout()) {
+    <p class="melding">Er ging iets mis bij het ophalen van de landen.</p>
+  } @else {
+    <div class="grid">
+      @for (land of gefilterd(); track land) {
+        <button class="kaart" (click)="toonJaren(land)">
+          @if (vlag(land)) {
+            <img class="vlag" [src]="vlag(land)" [alt]="'Vlag van ' + land" />
+          } @else {
+            <div class="vlag-leeg"><span class="material-icons">flag</span></div>
+          }
+          <span class="naam">{{ land }}</span>
+        </button>
+      } @empty {
+        <p class="melding">Geen landen gevonden.</p>
+      }
+    </div>
+  }
+</section>
+
+@if (gekozenLand(); as land) {
+  <div class="overlay" (click)="sluitVenster()">
+    <div class="venster" (click)="$event.stopPropagation()">
+      <button class="sluit" (click)="sluitVenster()" aria-label="Sluiten">
+        <span class="material-icons">close</span>
+      </button>
+      <h2>{{ land }}</h2>
+      <p>Deelgenomen aan deze WK's:</p>
+      @if (jarenVanLand().length === 0) {
+        <p class="melding">Bezig met laden...</p>
+      } @else {
+        <div class="jaren">
+          @for (jaar of jarenVanLand(); track jaar.year) {
+            <a class="jaar" [routerLink]="['/wks', jaar.year]" (click)="sluitVenster()">{{ jaar.year }}</a>
+          }
+        </div>
+      }
+    </div>
+  </div>
+}

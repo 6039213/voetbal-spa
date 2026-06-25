@@ -1,1 +1,59 @@
-/* You can add global styles to this file, and also import other style files */
+@use 'variables' as *;
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  color: $kleur-tekst;
+  background-color: $kleur-achtergrond;
+  line-height: 1.5;
+}
+
+a {
+  color: $kleur-primair;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.material-icons {
+  vertical-align: middle;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.knop {
+  display: inline-block;
+  background-color: $kleur-primair;
+  color: $kleur-wit;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 20px;
+  font-size: 1rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.knop:hover {
+  background-color: $kleur-primair-donker;
+  text-decoration: none;
+}
+
+.melding {
+  padding: 24px;
+  text-align: center;
+  color: $kleur-grijs;
+}

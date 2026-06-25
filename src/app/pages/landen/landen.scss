@@ -1,0 +1,139 @@
+@use 'variables' as *;
+
+h1 {
+  margin-top: 0;
+}
+
+.zoek {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: $kleur-wit;
+  border: 1px solid $kleur-rand;
+  border-radius: 6px;
+  padding: 8px 12px;
+  max-width: 400px;
+  margin-bottom: 24px;
+}
+
+.zoek .material-icons {
+  color: $kleur-grijs;
+}
+
+.zoek input {
+  border: none;
+  outline: none;
+  font-size: 1rem;
+  font-family: inherit;
+  width: 100%;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+}
+
+.kaart {
+  background-color: $kleur-wit;
+  border: 1px solid $kleur-rand;
+  border-radius: 8px;
+  padding: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.kaart:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.vlag {
+  width: 80px;
+  height: 54px;
+  object-fit: cover;
+  border: 1px solid $kleur-rand;
+}
+
+.vlag-leeg {
+  width: 80px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: $kleur-achtergrond;
+  border: 1px solid $kleur-rand;
+}
+
+.naam {
+  font-weight: 500;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 100;
+}
+
+.venster {
+  background-color: $kleur-wit;
+  border-radius: 8px;
+  padding: 24px;
+  max-width: 400px;
+  width: 100%;
+  position: relative;
+}
+
+.venster h2 {
+  margin-top: 0;
+}
+
+.sluit {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: $kleur-grijs;
+}
+
+.jaren {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.jaar {
+  background-color: $kleur-achtergrond;
+  border: 1px solid $kleur-rand;
+  border-radius: 6px;
+  padding: 6px 12px;
+}
+
+.jaar:hover {
+  background-color: $kleur-primair;
+  color: $kleur-wit;
+  text-decoration: none;
+}
+
+@include tot($bp-medium) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@include tot($bp-small) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
