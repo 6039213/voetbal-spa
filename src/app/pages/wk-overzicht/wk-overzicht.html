@@ -1,0 +1,38 @@
+<section class="container">
+  <h1>Alle Wereldkampioenschappen</h1>
+
+  <div class="zoek">
+    <span class="material-icons">search</span>
+    <input
+      type="text"
+      placeholder="Filter / zoek jaar of land"
+      [value]="zoekterm()"
+      (input)="updateZoekterm($any($event.target).value)"
+    />
+  </div>
+
+  @if (laden()) {
+    <p class="melding">Bezig met laden...</p>
+  } @else if (fout()) {
+    <p class="melding">Er ging iets mis bij het ophalen van de gegevens.</p>
+  } @else {
+    <div class="grid">
+      @for (wk of gefilterd(); track wk.id) {
+        <a class="kaart" [routerLink]="['/wks', wk.id]">
+          @if (vlag(wk.country)) {
+            <img class="vlag" [src]="vlag(wk.country)" [alt]="'Vlag van ' + wk.country" />
+          } @else {
+            <div class="vlag-leeg"><span class="material-icons">flag</span></div>
+          }
+          <div class="kaart-tekst">
+            <h2>{{ wk.id }}</h2>
+            <p class="gastland">{{ wk.country }}</p>
+            <p class="winnaar">Winnaar: {{ wk.winner }}</p>
+          </div>
+        </a>
+      } @empty {
+        <p class="melding">Geen WK's gevonden voor "{{ zoekterm() }}".</p>
+      }
+    </div>
+  }
+</section>
